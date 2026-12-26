@@ -1,0 +1,38 @@
+{
+  "name": "prototype-launch-check",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI and GitHub Action that audits Lovable, Bolt, Replit, v0, Cursor, and Claude Code prototypes for the 7 blockers between a demo and a live paying business.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "prototype-launch-check": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin/cli.mjs",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "lovable",
+    "bolt-new",
+    "replit",
+    "v0",
+    "cursor",
+    "claude-code",
+    "nextjs",
+    "stripe",
+    "saas",
+    "production-checklist",
+    "github-action",
+    "founden"
+  ],
+  "homepage": "https://founden-bot.github.io/prototype-launch-check/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/founden-bot/prototype-launch-check.git"
+  }
+}

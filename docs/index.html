@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prototype Launch Check | Founden</title>
+  <meta name="description" content="Zero-dependency CLI and GitHub Action that audits Lovable, Bolt.new, Replit, v0, Cursor, and Claude Code prototypes for the 7 blockers before launch.">
+  <meta property="og:title" content="Prototype Launch Check by Founden">
+  <meta property="og:description" content="Audit Lovable, Bolt.new, Replit, v0, Cursor, and Claude Code repos in one command before launching a paying business.">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      --navy: #001052;
+      --blue: #004BE6;
+      --surface: #ECF3FB;
+      --ink: #1b2340;
+      --muted: #526080;
+      --border: #d6e2f5;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.6;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--white);
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--navy);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .nav-links a {
+      color: var(--navy);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      margin-left: 18px;
+    }
+    .nav-links a:hover { color: var(--blue); }
+    main { padding: 48px 0 64px; }
+    .eyebrow {
+      display: inline-block;
+      background: var(--surface);
+      color: var(--blue);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    h1 {
+      color: var(--navy);
+      font-size: 36px;
+      line-height: 1.15;
+      margin: 16px 0 14px;
+      letter-spacing: -0.025em;
+    }
+    .lead {
+      font-size: 17px;
+      color: var(--muted);
+      margin: 0 0 28px;
+    }
+    .cmd-box {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 32px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px;
+      overflow-x: auto;
+    }
+    .copy-btn {
+      background: var(--blue);
+      color: var(--white);
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+    }
+    .copy-btn:hover { opacity: 0.92; }
+    .score-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 24px;
+    }
+    .score-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .score-head h2 {
+      margin: 0;
+      font-size: 20px;
+      color: var(--navy);
+    }
+    .score-num {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .checklist li {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .checklist input {
+      margin-top: 4px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+    .item-title {
+      font-weight: 700;
+      color: var(--navy);
+      display: block;
+    }
+    .item-desc {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .cta-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 24px;
+      margin-top: 32px;
+      background: var(--white);
+    }
+    .cta-box h2 {
+      margin: 0 0 8px;
+      color: var(--navy);
+      font-size: 22px;
+    }
+    .cta-box p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--blue);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 12px 18px;
+      border-radius: 9px;
+    }
+    .btn-secondary {
+      display: inline-block;
+      background: var(--surface);
+      color: var(--navy);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 12px 18px;
+      border-radius: 9px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a { color: var(--navy); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="https://founden.ai/?utm_source=github_pages&utm_medium=web&utm_campaign=prototype_launch_check">Founden</a>
+      <div class="nav-links">
+        <a href="https://github.com/founden-bot/prototype-launch-check">GitHub Repo</a>
+        <a href="https://founden.ai/finish-your-app?utm_source=github_pages&utm_medium=web&utm_campaign=prototype_launch_check#prototype-import">Import Prototype</a>
+        <a href="https://founden.ai/plans?utm_source=github_pages&utm_medium=web&utm_campaign=prototype_launch_check">Plans</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="eyebrow">Open-Source CLI &amp; GitHub Action</span>
+    <h1>Audit your AI prototype before launching a paying business</h1>
+    <p class="lead">
+      Built a demo in Lovable, Bolt.new, Replit, v0, Cursor, or Claude Code? Run one zero-dependency command to catch the 7 blockers between a prototype and live Stripe revenue.
+    </p>
+
+    <div class="cmd-box">
+      <code id="cli-cmd">npx github:founden-bot/prototype-launch-check</code>
+      <button class="copy-btn" type="button" id="copy-btn">Copy command</button>
+    </div>
+
+    <section class="score-card">
+      <div class="score-head">
+        <h2>Interactive 7-Point Launch Readiness Checklist</h2>
+        <span class="score-num" id="score-readout">0 / 7 ready</span>
+      </div>
+      <ul class="checklist" id="checklist">
+        <li>
+          <input type="checkbox" id="c1">
+          <label for="c1">
+            <span class="item-title">1. Real backend &amp; form wiring</span>
+            <span class="item-desc">Waitlist, contact, and onboarding forms write to server routes instead of alert(), mailto:, or console logs.</span>
+          </label>
+        </li>
+        <li>
+          <input type="checkbox" id="c2">
+          <label for="c2">
+            <span class="item-title">2. Persistent database &amp; auth</span>
+            <span class="item-desc">Customer data lives in a real database (Postgres, Supabase, MongoDB, Prisma, Drizzle) instead of localStorage or MOCK arrays.</span>
+          </label>
+        </li>
+        <li>
+          <input type="checkbox" id="c3">
+          <label for="c3">
+            <span class="item-title">3. Payments &amp; verified webhooks</span>
+            <span class="item-desc">Stripe or Paddle checkout verifies webhook signatures (constructEvent) before granting access.</span>
+          </label>
+        </li>
+        <li>
+          <input type="checkbox" id="c4">
+          <label for="c4">
+            <span class="item-title">4. SEO crawlability &amp; Open Graph metadata</span>
+            <span class="item-desc">robots.txt, sitemap.xml, meta descriptions, and Open Graph tags are live for search and social sharing.</span>
+          </label>
+        </li>
+        <li>
+          <input type="checkbox" id="c5">
+          <label for="c5">
+            <span class="item-title">5. Environment &amp; secret hygiene</span>
+            <span class="item-desc">No committed .env files or hardcoded live API keys anywhere in the repository.</span>
+          </label>
+        </li>
+        <li>
+          <input type="checkbox" id="c6">
+          <label for="c6">
+            <span class="item-title">6. Transactional email delivery</span>
+            <span class="item-desc">Custom-domain email (Resend, Postmark, SES, SendGrid) sends receipts, welcome notes, and support replies.</span>
+          </label>
+        </li>
+        <li>
+          <input type="checkbox" id="c7">
+          <label for="c7">
+            <span class="item-title">7. Privacy, terms &amp; error boundaries</span>
+            <span class="item-desc">Dedicated /privacy, /terms, and error/404 pages are published before paid traffic arrives.</span>
+          </label>
+        </li>
+      </ul>
+    </section>
+
+    <section class="cta-box">
+      <h2>Ship your prototype on Founden in one workspace</h2>
+      <p>
+        Founden takes a working brief or prototype and ships the hosted site, custom domain, transactional email, and Stripe billing together. Create an account free, start Pro at $9 for your first month (1,000 cloud credits, then $29/mo or $278/yr saving 20%), or pick a $19 one-time pack for 1,000 credits with no subscription.
+      </p>
+      <div class="btn-row">
+        <a class="btn-primary" href="https://founden.ai/finish-your-app?utm_source=github_pages&utm_medium=web&utm_campaign=prototype_launch_check#prototype-import">Import Prototype on Founden</a>
+        <a class="btn-secondary" href="https://founden.ai/desktop?utm_source=github_pages&utm_medium=web&utm_campaign=prototype_launch_check">Run on Mac with Your AI Plan</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Open-source MIT tool maintained by <a href="https://founden.ai/?utm_source=github_pages&utm_medium=web&utm_campaign=prototype_launch_check">Founden</a> (O-mega Enterprise, Inc., United States, registration Delaware file number 5303497).
+    </div>
+  </footer>
+
+  <script>
+    const boxes = Array.from(document.querySelectorAll("#checklist input[type=checkbox]"));
+    const readout = document.getElementById("score-readout");
+    const update = () => {
+      const n = boxes.filter((b) => b.checked).length;
+      readout.textContent = n + " / 7 ready";
+    };
+    boxes.forEach((b) => b.addEventListener("change", update));
+    document.getElementById("copy-btn").addEventListener("click", async () => {
+      const cmd = document.getElementById("cli-cmd").textContent;
+      try {
+        await navigator.clipboard.writeText(cmd);
+        const btn = document.getElementById("copy-btn");
+        btn.textContent = "Copied";
+        setTimeout(() => { btn.textContent = "Copy command"; }, 1800);
+      } catch {}
+    });
+  </script>
+</body>
+</html>

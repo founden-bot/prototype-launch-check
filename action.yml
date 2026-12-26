@@ -1,0 +1,53 @@
+name: "Prototype Launch Check"
+description: "Audits Lovable, Bolt, Replit, v0, Cursor, and Claude Code repos for the 7 blockers between a prototype and a live paying business."
+branding:
+  icon: "check-circle"
+  color: "blue"
+inputs:
+  path:
+    description: "Directory to audit"
+    required: false
+    default: "."
+  strict:
+    description: "Fail the workflow if score is below 7/7"
+    required: false
+    default: "false"
+outputs:
+  score:
+    description: "Number of passing launch checks (0-7)"
+    value: ${{ steps.audit.outputs.score }}
+  max_score:
+    description: "Total launch checks (7)"
+    value: ${{ steps.audit.outputs.max_score }}
+runs:
+  using: "composite"
+  steps:
+    - name: Run Prototype Launch Check
+      id: audit
+      shell: bash
+      run: |
+        node "${{ github.action_path }}/bin/cli.mjs" "${{ inputs.path }}" --json > /tmp/plc-report.json
+        SCORE=$(node -e 'const r = JSON.parse(require("fs").readFileSync("/tmp/plc-report.json","utf8")); console.log(r.score);')
+        MAX=$(node -e 'const r = JSON.parse(require("fs").readFileSync("/tmp/plc-report.json","utf8")); console.log(r.maxScore);')
+        echo "score=${SCORE}" >> "$GITHUB_OUTPUT"
+        echo "max_score=${MAX}" >> "$GITHUB_OUTPUT"
+        node "${{ github.action_path }}/bin/cli.mjs" "${{ inputs.path }}"
+        node -e '
+          const fs = require("fs");
+          const r = JSON.parse(fs.readFileSync("/tmp/plc-report.json","utf8"));
+          const lines = [
+            "### Prototype Launch Check: " + r.score + "/" + r.maxScore + " ready",
+            "",
+            "| Check | Status | Details |",
+            "| --- | --- | --- |",
+            ...r.checks.map(c => "| " + c.title + " | **" + c.status.toUpperCase() + "** | " + c.detail.replace(/\|/g, "\\|") + " |"),
+            "",
+            "Need hosting, custom domain, email, and Stripe wired up from this repo? See [Founden Finish Your App](" + r.nextSteps.finishYourApp + ")."
+          ];
+          if (process.env.GITHUB_STEP_SUMMARY) {
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+          }
+        '
+        if [ "${{ inputs.strict }}" = "true" ] && [ "${SCORE}" -lt "${MAX}" ]; then
+          exit 1
+        fi

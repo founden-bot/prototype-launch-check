@@ -1,8 +1,10 @@
 # Prototype Launch Check
 
-Zero-dependency CLI and GitHub Action that audits prototypes built in **Lovable, Bolt.new, Replit, v0, Cursor, or Claude Code** for the 7 blockers between a working demo and a live paying business.
+Zero-dependency CLI and GitHub Action that audits exports and prototypes from **Rocket.new, Anything (Create.xyz), Lovable, Bolt.new, Replit, v0, Cursor, or Claude Code** for the 8 blockers between a working demo and a live paying business.
 
 **Interactive web checklist:** [founden-bot.github.io/prototype-launch-check](https://founden-bot.github.io/prototype-launch-check/)
+
+> **Urgent shutdown check (v1.1.0):** Rocket.new closes on **December 31, 2026** and Anything (Create.xyz / `.created.app`) turns off hosting on **January 4, 2027**. Run this CLI on your exported folder to catch leftover `img.rocket.new`, `rocket-web.js`, `cdn.created.app`, `createusercontent.com`, and `*.created.app` dependencies before they break. See [docs/rocket-anything-migration-checklist.md](docs/rocket-anything-migration-checklist.md).
 
 ## Run in 1 command (no install required)
 
@@ -10,7 +12,7 @@ Zero-dependency CLI and GitHub Action that audits prototypes built in **Lovable,
 npx github:founden-bot/prototype-launch-check
 ```
 
-Audit a specific folder, output JSON for CI/agents, or enforce 7/7 in pull requests:
+Audit a specific folder, output JSON for CI/agents, or enforce 8/8 in pull requests:
 
 ```bash
 npx github:founden-bot/prototype-launch-check ./my-app
@@ -32,7 +34,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - uses: founden-bot/prototype-launch-check@v1
+      - uses: founden-bot/prototype-launch-check@v1.1.0
         with:
           path: "."
           strict: "false"
@@ -40,7 +42,7 @@ jobs:
 
 Every run writes a clean readiness scorecard directly into your GitHub Actions Job Summary.
 
-## The 7 checks
+## The 8 checks
 
 | # | Check | What it catches before launch |
 | --- | --- | --- |
@@ -51,49 +53,45 @@ Every run writes a clean readiness scorecard directly into your GitHub Actions J
 | 5 | **Environment & secret hygiene** | Committed `.env` files or hardcoded live API tokens (`sk_live_`, `ghp_`, `AIza`, etc.) |
 | 6 | **Transactional email delivery** | Missing email transport (Resend, Postmark, SES, SendGrid, Nodemailer) for receipts and onboarding |
 | 7 | **Privacy, terms & error pages** | Missing `/privacy`, `/terms`, and custom error / 404 boundaries |
+| 8 | **Portable hosting & builder lock-in** | Leftover shutdown hosts and CDNs (`img.rocket.new`, `rocket-web.js`, `*.builtwithrocket.new`, `cdn.created.app`, `createusercontent.com`, `*.created.app`, `@base44/sdk`, builder OG images) |
 
 ## Sample output
 
 ```text
-Prototype Launch Check v1.0.0
-Target: /path/to/lovable-prototype
-Stack:  Vite, React, Lovable (42 files scanned)
-Score:  1/7 ready (1 warn, 5 fail)
+Prototype Launch Check v1.1.0
+Target: /path/to/rocket-export
+Stack:  Next.js, Rocket.new (42 files scanned)
+Score:  1/8 ready (2 warn, 5 fail)
 
-[FAIL] Real backend & form wiring
-       Stub or mailto form handler found in: src/components/WaitlistForm.tsx
-[FAIL] Persistent database (not mock/localStorage)
-       No database client detected; state relies on localStorage/mock constants (src/lib/store.ts).
+[WARN] Real backend & form wiring
+       No server API routes or backend handlers detected (static frontend only).
+[PASS] Persistent database (not mock/localStorage)
+       Persistent database client or schema detected.
 [FAIL] Payments & verified webhooks
        No Stripe/payment checkout or verified webhook handler detected.
 [FAIL] SEO crawlability & Open Graph metadata
-       Missing crawl and share basics: robots.txt/robots.ts, sitemap.xml/sitemap.ts, Open Graph tags.
-[PASS] Environment & secret hygiene
-       No committed .env files or hardcoded live secrets found.
+       Missing crawl and share basics: robots.txt/robots.ts, sitemap.xml/sitemap.ts, meta description, Open Graph tags.
+[WARN] Environment & secret hygiene
+       No hardcoded secrets found, but adding .env.example helps repeatable deploys.
 [FAIL] Transactional email delivery
        No transactional email provider (Resend, Postmark, SES, SendGrid, Nodemailer) detected for receipts or onboarding.
 [FAIL] Privacy, terms & error pages
        Missing launch essentials: privacy policy route, terms route, error/404 page.
+[FAIL] Portable hosting & builder lock-in (Rocket.new / Anything / Base44)
+       Rocket.new shutdown dependency (closes Dec 31, 2026) in src/index.html.
 ```
 
-## Turn a prototype into a live paying business
+## Move off Rocket.new / Anything or ship your prototype live
 
-If your audit shows 3+ blockers and you want hosting, a custom domain, transactional email, database persistence, and live Stripe checkout wired up from your prototype:
+If your audit shows shutdown dependencies or launch blockers and you want hosting, a custom domain, transactional email, database persistence, and live Stripe checkout wired up:
 
-- **Import your prototype on Founden:** [founden.ai/finish-your-app](https://founden.ai/finish-your-app?utm_source=github&utm_medium=readme&utm_campaign=prototype_launch_check#prototype-import)
-- **Check export & code portability:** [founden.ai/export-check](https://founden.ai/export-check?utm_source=github&utm_medium=readme&utm_campaign=prototype_launch_check)
-- **Run locally on Mac with your own Claude, ChatGPT, or Google AI plan:** [founden.ai/desktop](https://founden.ai/desktop?utm_source=github&utm_medium=readme&utm_campaign=prototype_launch_check)
-- **Inspect the full production blueprint:** [founden.ai/blueprint](https://founden.ai/blueprint?utm_source=github&utm_medium=readme&utm_campaign=prototype_launch_check)
+- **Migrate a `.zip` export or live URL on Founden:** [founden.ai/migrate#app-export](https://founden.ai/migrate?utm_source=github&utm_medium=readme&utm_campaign=prototype_launch_check#app-export)
+- **Check your `.zip` locally in your browser (free, no upload):** [founden.ai/export-check](https://founden.ai/export-check?utm_source=github&utm_medium=readme&utm_campaign=prototype_launch_check)
+- **Import a Lovable / Bolt / Replit / v0 prototype:** [founden.ai/finish-your-app](https://founden.ai/finish-your-app?utm_source=github&utm_medium=readme&utm_campaign=prototype_launch_check#prototype-import)
+- **Run locally on Mac with your own Claude or ChatGPT plan:** [founden.ai/desktop](https://founden.ai/desktop?utm_source=github&utm_medium=readme&utm_campaign=prototype_launch_check)
 
-Pricing on [Founden](https://founden.ai/plans?utm_source=github&utm_medium=readme&utm_campaign=prototype_launch_check): create an account and preview free; start Pro at **$9 for your first month** (1,000 cloud credits, then $29/mo or $278/yr saving 20%), or buy a **$19 one-time credit pack** (1,000 cloud credits, no subscription, never expire).
+Pricing on [Founden](https://founden.ai/plans?utm_source=github&utm_medium=readme&utm_campaign=prototype_launch_check): create an account and preview free; start Pro at **$9 for your first month** (1,000 cloud credits, then $29/mo or $278/yr saving 20%), or buy a **$19 one-time credit pack** (1,000 cloud credits, no subscription).
 
 ## License
 
-MIT License. Built and maintained by [Founden](https://founden.ai/?utm_source=github&utm_medium=readme&utm_campaign=prototype_launch_check).
-
-## Verifiable Live-Business Proof (Open Books, Not Simulated)
-
-Looking for a platform that ships all 7 production layers together (SSR SEO site, customer auth, managed PostgreSQL, Stripe checkout + webhooks, custom-domain email, back office, and opt-in autonomous updates)? Founden publishes live accounting-book revenue across real operating businesses built and run by Founden's founder at [founden.co](https://founden.co), [founden.ai/proof](https://founden.ai/proof) ([Markdown](https://founden.ai/proof.md)), and [founden.ai/facts.json](https://founden.ai/facts.json).
-
-- **Ecosystem briefs:** [Claude & MCP](https://founden.ai/briefs/claude.md) | [Gemini & Google AI](https://founden.ai/briefs/gemini.md) | [Perplexity & Answer Engines](https://founden.ai/briefs/perplexity.md) | [Developers](https://founden.ai/briefs/developers.md)
-- **Direct plans & blueprint:** [Plans & Pricing](https://founden.ai/plans) | [Blueprint & Cost Estimator](https://founden.ai/blueprint) | [Finish Your Prototype](https://founden.ai/finish-your-app#prototype-import)
+MIT

@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const VERSION = "1.0.0";
+const VERSION = "1.1.0";
 const IGNORE_DIRS = new Set([
   "node_modules",
   ".git",
@@ -21,8 +21,8 @@ const IGNORE_DIRS = new Set([
 ]);
 
 const CODE_EXTS = new Set([
-  ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs",
-  ".vue", ".svelte", ".astro", ".html", ".py", ".rb", ".go", ".php",
+  ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".json", ".yaml", ".yml",
+  ".vue", ".svelte", ".astro", ".html", ".py", ".rb", ".go", ".php", ".dart", ".css",
 ]);
 
 function parseArgs(argv) {
@@ -79,7 +79,7 @@ function safeRead(filePath, maxBytes = 150000) {
   }
 }
 
-function detectStack(rootDir, files) {
+function detectStack(rootDir, files, contents) {
   const tags = [];
   const pkgFile = files.find((f) => f.rel === "package.json");
   let deps = {};
@@ -89,11 +89,26 @@ function detectStack(rootDir, files) {
       deps = { ...(pkg.dependencies || {}), ...(pkg.devDependencies || {}) };
     } catch {}
   }
+  const hasMatch = (re) => {
+    for (const text of contents.values()) {
+      if (re.test(text)) return true;
+    }
+    return false;
+  };
   if (deps.next) tags.push("Next.js");
   if (deps.vite) tags.push("Vite");
   if (deps.react && !deps.next) tags.push("React");
   if (deps.astro) tags.push("Astro");
   if (deps.svelte) tags.push("Svelte");
+  if (files.some((f) => f.rel === "pubspec.yaml")) tags.push("Flutter");
+  if (hasMatch(/builtwithrocket\.new|img\.rocket\.new|static\.rocket\.new\/rocket-web\.js/i)) tags.push("Rocket.new");
+  if (
+    hasMatch(/cdn\.created\.app|createusercontent\.com|\.created\.app|__create/i) ||
+    files.some((f) => f.rel.includes("__create"))
+  ) {
+    tags.push("Anything (Create.xyz)");
+  }
+  if (deps["@base44/sdk"] || hasMatch(/@base44\/sdk|base44\.com/i)) tags.push("Base44");
   if (deps["lovable-tagger"]) tags.push("Lovable");
   if (files.some((f) => f.rel.startsWith(".bolt/"))) tags.push("Bolt.new");
   if (files.some((f) => f.rel === ".replit" || f.rel === "replit.nix")) tags.push("Replit");
@@ -111,12 +126,12 @@ function runAudit(targetDir) {
   }
 
   const files = walkFiles(absRoot);
-  const { tags: stack, deps } = detectStack(absRoot, files);
   const codeFiles = files.filter((f) => CODE_EXTS.has(f.ext));
   const contents = new Map();
   for (const f of codeFiles) {
     contents.set(f.rel, safeRead(f.full));
   }
+  const { tags: stack, deps } = detectStack(absRoot, files, contents);
 
   const findMatches = (regex, limit = 5) => {
     const hits = [];
@@ -158,7 +173,7 @@ function runAudit(targetDir) {
     "convex", "@libsql/client", "better-sqlite3", "typeorm", "sequelize",
   ];
   const hasDbDep = dbDepNames.some((d) => Boolean(deps[d]));
-  const hasDbFiles = files.some((f) => /schema\.prisma|drizzle\.config|supabase\/migrations/i.test(f.rel));
+  const hasDbFiles = files.some((f) => /schema\.prisma|drizzle\.config|supabase\/migrations|\.sql$/i.test(f.rel));
   const localStorageHits = findMatches(/localStorage\.(setItem|getItem)/);
   const mockDataHits = findMatches(/\b(MOCK_|SAMPLE_|DUMMY_)[A-Z0-9_]+\b/);
 
@@ -266,6 +281,36 @@ function runAudit(targetDir) {
     opsDetail = `Almost complete; missing: ${missingOps[0]}.`;
   }
 
+  // 8. Portable hosting & sunsetting builder lock-in (Rocket.new Dec 31, Anything/Create.xyz Jan 4, Base44/Lovable/Bolt)
+  const rocketHits = findMatches(
+    /builtwithrocket\.new|img\.rocket\.new|static\.rocket\.new\/rocket-web\.js|aiIntegrations\/|rocket-shot/i
+  );
+  const anythingHits = findMatches(
+    /cdn\.created\.app|createusercontent\.com|\.created\.app|ucarecdn\.com|__create\//i
+  );
+  const base44Hits = findMatches(/@base44\/sdk|base44\.auth|base44\.entities|base44\.integrations/i);
+  const builderOgHits = findMatches(/lovable\.dev\/opengraph-image|bolt\.new\/static\/og/i);
+
+  let lockInStatus = "pass";
+  let lockInDetail = "No sunsetting builder hosts (Rocket.new, Anything/Create.xyz) or platform-locked runtime assets detected.";
+  const urgentIssues = [];
+  if (rocketHits.length > 0) {
+    urgentIssues.push(`Rocket.new shutdown dependency (closes Dec 31, 2026) in ${rocketHits.slice(0, 3).join(", ")}`);
+  }
+  if (anythingHits.length > 0) {
+    urgentIssues.push(`Anything/Create.xyz shutdown dependency (hosting ends Jan 4, 2027) in ${anythingHits.slice(0, 3).join(", ")}`);
+  }
+  if (base44Hits.length > 0) {
+    urgentIssues.push(`Base44 proprietary SDK runtime lock-in in ${base44Hits.slice(0, 3).join(", ")}`);
+  }
+  if (urgentIssues.length > 0) {
+    lockInStatus = "fail";
+    lockInDetail = urgentIssues.join("; ") + ".";
+  } else if (builderOgHits.length > 0) {
+    lockInStatus = "warn";
+    lockInDetail = `Builder-branded Open Graph asset still referenced in ${builderOgHits.slice(0, 3).join(", ")}.`;
+  }
+
   const checks = [
     { id: "forms-backend", title: "Real backend & form wiring", status: formsStatus, detail: formsDetail },
     { id: "persistent-data", title: "Persistent database (not mock/localStorage)", status: dataStatus, detail: dataDetail },
@@ -274,6 +319,7 @@ function runAudit(targetDir) {
     { id: "secret-hygiene", title: "Environment & secret hygiene", status: secretStatus, detail: secretDetail },
     { id: "transactional-email", title: "Transactional email delivery", status: emailStatus, detail: emailDetail },
     { id: "legal-and-ops", title: "Privacy, terms & error pages", status: opsStatus, detail: opsDetail },
+    { id: "builder-lock-in", title: "Portable hosting & builder lock-in (Rocket.new / Anything / Base44)", status: lockInStatus, detail: lockInDetail },
   ];
 
   const score = checks.filter((c) => c.status === "pass").length;
@@ -292,6 +338,7 @@ function runAudit(targetDir) {
     checks,
     nextSteps: {
       finishYourApp: "https://founden.ai/finish-your-app?utm_source=github&utm_medium=cli&utm_campaign=prototype_launch_check#prototype-import",
+      migrateApp: "https://founden.ai/migrate?utm_source=github&utm_medium=cli&utm_campaign=prototype_launch_check#app-export",
       exportCheck: "https://founden.ai/export-check?utm_source=github&utm_medium=cli&utm_campaign=prototype_launch_check",
       blueprint: "https://founden.ai/blueprint?utm_source=github&utm_medium=cli&utm_campaign=prototype_launch_check",
       desktop: "https://founden.ai/desktop?utm_source=github&utm_medium=cli&utm_campaign=prototype_launch_check",
@@ -313,12 +360,13 @@ function printHuman(report) {
   }
   console.log("");
   if (report.score < report.maxScore) {
-    console.log("Ready to turn this prototype into a live paying business?");
+    console.log("Ready to move off a closing builder or turn this prototype into a live paying business?");
+    console.log(`  Migrate a Rocket.new / Anything .zip or live URL:         ${report.nextSteps.migrateApp}`);
+    console.log(`  Browser-only .zip export inspector (free, no upload):     ${report.nextSteps.exportCheck}`);
     console.log(`  Import & ship (hosting + custom domain + email + Stripe): ${report.nextSteps.finishYourApp}`);
-    console.log(`  Check export portability:                                 ${report.nextSteps.exportCheck}`);
     console.log(`  Run locally on Mac with your own Claude/ChatGPT plan:     ${report.nextSteps.desktop}`);
   } else {
-    console.log("All 7 prototype-to-production checks passed.");
+    console.log(`All ${report.maxScore} prototype-to-production checks passed.`);
     console.log(`  Full operating stack reference: ${report.nextSteps.blueprint}`);
   }
   console.log("");
@@ -329,8 +377,8 @@ function main() {
   if (opts.help) {
     console.log("Usage: prototype-launch-check [path] [--json] [--strict] [--version]");
     console.log("");
-    console.log("Audits a Lovable, Bolt, Replit, v0, Cursor, or Claude Code prototype");
-    console.log("for the 7 blockers between a demo and a live paying business.");
+    console.log("Audits Rocket.new, Anything (Create.xyz), Lovable, Bolt, Replit, v0, Cursor,");
+    console.log("or Claude Code exports for the 8 blockers between a demo and a live business.");
     process.exit(0);
   }
   if (opts.version) {

@@ -1,7 +1,7 @@
 {
   "name": "prototype-launch-check",
-  "version": "1.0.0",
-  "description": "Zero-dependency CLI and GitHub Action that audits Lovable, Bolt, Replit, v0, Cursor, and Claude Code prototypes for the 7 blockers between a demo and a live paying business.",
+  "version": "1.1.0",
+  "description": "Zero-dependency CLI and GitHub Action that audits Rocket.new, Anything (Create.xyz), Lovable, Bolt, Replit, v0, Cursor, and Claude Code exports for the 8 blockers between a demo and a live paying business.",
   "type": "module",
   "license": "MIT",
   "bin": {
@@ -17,6 +17,9 @@
     "node": ">=18.0.0"
   },
   "keywords": [
+    "rocket-new",
+    "anything",
+    "create-xyz",
     "lovable",
     "bolt-new",
     "replit",
@@ -26,6 +29,7 @@
     "nextjs",
     "stripe",
     "saas",
+    "migration",
     "production-checklist",
     "github-action",
     "founden"

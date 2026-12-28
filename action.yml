@@ -1,5 +1,5 @@
 name: "Prototype Launch Check"
-description: "Audits Lovable, Bolt, Replit, v0, Cursor, and Claude Code repos for the 7 blockers between a prototype and a live paying business."
+description: "Audits Rocket.new, Anything (Create.xyz), Lovable, Bolt, Replit, v0, Cursor, and Claude Code repos for the 8 blockers between a prototype and a live paying business."
 branding:
   icon: "check-circle"
   color: "blue"
@@ -9,15 +9,15 @@ inputs:
     required: false
     default: "."
   strict:
-    description: "Fail the workflow if score is below 7/7"
+    description: "Fail the workflow if score is below 8/8"
     required: false
     default: "false"
 outputs:
   score:
-    description: "Number of passing launch checks (0-7)"
+    description: "Number of passing launch checks (0-8)"
     value: ${{ steps.audit.outputs.score }}
   max_score:
-    description: "Total launch checks (7)"
+    description: "Total launch checks (8)"
     value: ${{ steps.audit.outputs.max_score }}
 runs:
   using: "composite"
@@ -42,7 +42,7 @@ runs:
             "| --- | --- | --- |",
             ...r.checks.map(c => "| " + c.title + " | **" + c.status.toUpperCase() + "** | " + c.detail.replace(/\|/g, "\\|") + " |"),
             "",
-            "Need hosting, custom domain, email, and Stripe wired up from this repo? See [Founden Finish Your App](" + r.nextSteps.finishYourApp + ")."
+            "Migrating off Rocket.new (Dec 31) or Anything/Create.xyz (Jan 4), or shipping a prototype live? See [Founden Migrate](" + r.nextSteps.migrateApp + ") or check your .zip export locally at [Founden Export Check](" + r.nextSteps.exportCheck + ")."
           ];
           if (process.env.GITHUB_STEP_SUMMARY) {
             fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");

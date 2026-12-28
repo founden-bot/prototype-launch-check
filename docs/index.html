@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Prototype Launch Check | Founden</title>
-  <meta name="description" content="Zero-dependency CLI and GitHub Action that audits Lovable, Bolt.new, Replit, v0, Cursor, and Claude Code prototypes for the 7 blockers before launch.">
+  <meta name="description" content="Zero-dependency CLI and GitHub Action that audits Rocket.new, Anything (Create.xyz), Lovable, Bolt.new, Replit, v0, Cursor, and Claude Code exports for 8 launch and migration blockers.">
   <meta property="og:title" content="Prototype Launch Check by Founden">
-  <meta property="og:description" content="Audit Lovable, Bolt.new, Replit, v0, Cursor, and Claude Code repos in one command before launching a paying business.">
+  <meta property="og:description" content="Audit Rocket.new, Anything (Create.xyz), Lovable, Bolt.new, Replit, v0, Cursor, and Claude Code exports in one command before launch or shutdown cutover.">
   <meta property="og:type" content="website">
   <style>
     :root {
@@ -79,8 +79,20 @@
     .lead {
       font-size: 17px;
       color: var(--muted);
-      margin: 0 0 28px;
+      margin: 0 0 24px;
     }
+    .notice-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 24px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .notice-card strong { color: var(--navy); }
+    .notice-card a { color: var(--blue); font-weight: 600; text-decoration: none; }
+    .notice-card a:hover { text-decoration: underline; }
     .cmd-box {
       background: var(--navy);
       color: var(--white);
@@ -221,18 +233,23 @@
       <a class="brand" href="https://founden.ai/?utm_source=github_pages&utm_medium=web&utm_campaign=prototype_launch_check">Founden</a>
       <div class="nav-links">
         <a href="https://github.com/founden-bot/prototype-launch-check">GitHub Repo</a>
-        <a href="https://founden.ai/finish-your-app?utm_source=github_pages&utm_medium=web&utm_campaign=prototype_launch_check#prototype-import">Import Prototype</a>
-        <a href="https://founden.ai/plans?utm_source=github_pages&utm_medium=web&utm_campaign=prototype_launch_check">Plans</a>
+        <a href="https://founden.ai/export-check?utm_source=github_pages&utm_medium=web&utm_campaign=prototype_launch_check">Export Check</a>
+        <a href="https://founden.ai/migrate?utm_source=github_pages&utm_medium=web&utm_campaign=prototype_launch_check#app-export">Migrate App</a>
       </div>
     </div>
   </header>
 
   <main class="wrap">
-    <span class="eyebrow">Open-Source CLI &amp; GitHub Action</span>
-    <h1>Audit your AI prototype before launching a paying business</h1>
+    <span class="eyebrow">Open-Source CLI &amp; GitHub Action (v1.1.0)</span>
+    <h1>Audit your AI prototype or builder export before launch</h1>
     <p class="lead">
-      Built a demo in Lovable, Bolt.new, Replit, v0, Cursor, or Claude Code? Run one zero-dependency command to catch the 7 blockers between a prototype and live Stripe revenue.
+      Moving off Rocket.new or Anything (Create.xyz), or shipping a demo from Lovable, Bolt.new, Replit, v0, Cursor, or Claude Code? Run one zero-dependency command to catch 8 production and migration blockers.
     </p>
+
+    <div class="notice-card">
+      <strong>Moving off Rocket.new (closes Dec 31, 2026) or Anything / Create.xyz (hosting ends Jan 4, 2027)?</strong>
+      Check #8 detects leftover <code>img.rocket.new</code>, <code>rocket-web.js</code>, <code>cdn.created.app</code>, <code>createusercontent.com</code>, and <code>*.created.app</code> references. Have a <code>.zip</code> download? Inspect it free in your browser without uploading at <a href="https://founden.ai/export-check?utm_source=github_pages&utm_medium=web&utm_campaign=prototype_launch_check">founden.ai/export-check</a>.
+    </div>
 
     <div class="cmd-box">
       <code id="cli-cmd">npx github:founden-bot/prototype-launch-check</code>
@@ -241,8 +258,8 @@
 
     <section class="score-card">
       <div class="score-head">
-        <h2>Interactive 7-Point Launch Readiness Checklist</h2>
-        <span class="score-num" id="score-readout">0 / 7 ready</span>
+        <h2>Interactive 8-Point Launch &amp; Migration Checklist</h2>
+        <span class="score-num" id="score-readout">0 / 8 ready</span>
       </div>
       <ul class="checklist" id="checklist">
         <li>
@@ -294,17 +311,24 @@
             <span class="item-desc">Dedicated /privacy, /terms, and error/404 pages are published before paid traffic arrives.</span>
           </label>
         </li>
+        <li>
+          <input type="checkbox" id="c8">
+          <label for="c8">
+            <span class="item-title">8. Portable hosting &amp; no sunsetting builder lock-in</span>
+            <span class="item-desc">No remaining references to shutting-down hosts or asset CDNs (img.rocket.new, rocket-web.js, builtwithrocket.new, cdn.created.app, createusercontent.com, created.app, or Base44 SDK hooks).</span>
+          </label>
+        </li>
       </ul>
     </section>
 
     <section class="cta-box">
-      <h2>Ship your prototype on Founden in one workspace</h2>
+      <h2>Migrate your app or ship your prototype on Founden</h2>
       <p>
-        Founden takes a working brief or prototype and ships the hosted site, custom domain, transactional email, and Stripe billing together. Create an account free, start Pro at $9 for your first month (1,000 cloud credits, then $29/mo or $278/yr saving 20%), or pick a $19 one-time pack for 1,000 credits with no subscription.
+        Founden rebuilds from a .zip export or live URL and wires up hosting, Supabase or Postgres continuity, custom domain, transactional email, and Stripe billing in one workspace. Preview free before paying; Pro is $9 for your first month (1,000 credits, then $29/mo, cancel anytime) or $19 once for 1,000 credits with no subscription.
       </p>
       <div class="btn-row">
-        <a class="btn-primary" href="https://founden.ai/finish-your-app?utm_source=github_pages&utm_medium=web&utm_campaign=prototype_launch_check#prototype-import">Import Prototype on Founden</a>
-        <a class="btn-secondary" href="https://founden.ai/desktop?utm_source=github_pages&utm_medium=web&utm_campaign=prototype_launch_check">Run on Mac with Your AI Plan</a>
+        <a class="btn-primary" href="https://founden.ai/migrate?utm_source=github_pages&utm_medium=web&utm_campaign=prototype_launch_check#app-export">Migrate .zip or Live URL</a>
+        <a class="btn-secondary" href="https://founden.ai/export-check?utm_source=github_pages&utm_medium=web&utm_campaign=prototype_launch_check">Inspect .zip Locally (Free)</a>
       </div>
     </section>
   </main>
@@ -320,7 +344,7 @@
     const readout = document.getElementById("score-readout");
     const update = () => {
       const n = boxes.filter((b) => b.checked).length;
-      readout.textContent = n + " / 7 ready";
+      readout.textContent = n + " / 8 ready";
     };
     boxes.forEach((b) => b.addEventListener("change", update));
     document.getElementById("copy-btn").addEventListener("click", async () => {

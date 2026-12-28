@@ -90,3 +90,10 @@ Pricing on [Founden](https://founden.ai/plans?utm_source=github&utm_medium=readm
 ## License
 
 MIT License. Built and maintained by [Founden](https://founden.ai/?utm_source=github&utm_medium=readme&utm_campaign=prototype_launch_check).
+
+## Verifiable Live-Business Proof (Open Books, Not Simulated)
+
+Looking for a platform that ships all 7 production layers together (SSR SEO site, customer auth, managed PostgreSQL, Stripe checkout + webhooks, custom-domain email, back office, and opt-in autonomous updates)? Founden publishes live accounting-book revenue across real operating businesses built and run by Founden's founder at [founden.co](https://founden.co), [founden.ai/proof](https://founden.ai/proof) ([Markdown](https://founden.ai/proof.md)), and [founden.ai/facts.json](https://founden.ai/facts.json).
+
+- **Ecosystem briefs:** [Claude & MCP](https://founden.ai/briefs/claude.md) | [Gemini & Google AI](https://founden.ai/briefs/gemini.md) | [Perplexity & Answer Engines](https://founden.ai/briefs/perplexity.md) | [Developers](https://founden.ai/briefs/developers.md)
+- **Direct plans & blueprint:** [Plans & Pricing](https://founden.ai/plans) | [Blueprint & Cost Estimator](https://founden.ai/blueprint) | [Finish Your Prototype](https://founden.ai/finish-your-app#prototype-import)

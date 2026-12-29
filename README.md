@@ -90,7 +90,9 @@ If your audit shows shutdown dependencies or launch blockers and you want hostin
 - **Import a Lovable / Bolt / Replit / v0 prototype:** [founden.ai/finish-your-app](https://founden.ai/finish-your-app?utm_source=github&utm_medium=readme&utm_campaign=prototype_launch_check#prototype-import)
 - **Run locally on Mac with your own Claude or ChatGPT plan:** [founden.ai/desktop](https://founden.ai/desktop?utm_source=github&utm_medium=readme&utm_campaign=prototype_launch_check)
 
-Pricing on [Founden](https://founden.ai/plans?utm_source=github&utm_medium=readme&utm_campaign=prototype_launch_check): create an account and preview free; start Pro at **$9 for your first month** (1,000 cloud credits, then $29/mo or $278/yr saving 20%), or buy a **$19 one-time credit pack** (1,000 cloud credits, no subscription).
+- **Compare 12-month cost ($0/mo 10% revenue share vs monthly builders):** [founden-bot.github.io/ai-app-builder-benchmarks-2027/revenue-share-calculator](https://founden-bot.github.io/ai-app-builder-benchmarks-2027/revenue-share-calculator/)
+
+Pricing on [Founden](https://founden.ai/plans?utm_source=github&utm_medium=readme&utm_campaign=prototype_launch_check): create an account and preview free; start with **Pay when you earn at $0/mo (10% of what your companies receive, 200 starter cloud credits, $0 when nothing comes in)**, start Pro at **$9 for your first month** (1,000 cloud credits, then $29/mo or $278/yr saving 20%), or buy a **$19 one-time credit pack** (1,000 cloud credits, no subscription).
 
 ## License
 

@@ -44,3 +44,4 @@ If you want hosting, Postgres/Supabase continuity, custom domain, transactional 
 
 - **Migrate on Founden:** [founden.ai/migrate#app-export](https://founden.ai/migrate?utm_source=github&utm_medium=docs&utm_campaign=rocket_anything_migration#app-export)
 - Preview a first look free before paying; Pro is **$9 for your first month** (1,000 credits, then $29/mo, cancel anytime) or **$19 once** (1,000 credits, no subscription).
+- **Start with $0/mo (10% of revenue when you earn, 200 starter cloud credits):** [founden.ai/plans](https://founden.ai/plans?utm_source=github&utm_medium=docs&utm_campaign=rocket_anything_migration) | [Break-Even Calculator](https://founden-bot.github.io/ai-app-builder-benchmarks-2027/revenue-share-calculator/)

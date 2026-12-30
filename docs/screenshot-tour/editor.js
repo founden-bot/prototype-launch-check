@@ -4,7 +4,7 @@ const idea = byId('idea');
 const brief = byId('brief');
 const notice = byId('notice');
 const channel = new URLSearchParams(location.search).get('via');
-const channels = new Set(['bluesky','github','stackblitz','codesandbox','hashnode','mastodon','jsfiddle']);
+const channels = new Set(['bluesky','github','stackblitz','codesandbox','smashing','jsfiddle','review','newsletter']);
 const source = channels.has(channel) ? channel :
   location.hostname.endsWith('.webcontainer-api.io') || location.hostname.endsWith('.stackblitz.io') ? 'stackblitz' :
   location.hostname.endsWith('.csb.app') ? 'codesandbox' :

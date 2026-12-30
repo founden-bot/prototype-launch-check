@@ -1,0 +1,7 @@
+---
+name: Two-cover approval prototype by Founden
+description: A small client review form in vanilla JavaScript with keyboard controls, changes and approval receipts. No storage.
+authors:
+  - Founden
+normalize_css: no
+load_type: d

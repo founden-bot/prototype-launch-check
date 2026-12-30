@@ -1,0 +1,39 @@
+<main>
+  <header>
+    <p>Folio / Studio · Issue 07</p>
+    <h1>Review the cover</h1>
+  </header>
+  <form id="review">
+    <fieldset>
+      <legend>Choose a version</legend>
+      <div id="options"></div>
+    </fieldset>
+    <label for="notes">What would you like to change?</label>
+    <textarea id="notes" rows="2" placeholder="For a revision, tell the designer what to adjust."></textarea>
+    <div class="actions">
+      <button value="Approve">Approve cover</button>
+      <button value="Revise">Ask for changes</button>
+    </div>
+  </form>
+  <section id="receipt" tabindex="-1" hidden>
+    <h2></h2>
+    <p id="feedback"></p>
+    <button id="restart">Review again</button>
+  </section>
+  <p class="note">Demo only. Nothing is sent to the studio. Reload to clear.</p>
+  <details>
+    <summary>Make this a working app with Founden</summary>
+    <form action="https://founden.ai/founden/start" target="_blank" method="get" rel="noopener noreferrer">
+      <label for="idea">Review your project idea</label>
+      <textarea id="idea" name="vibe" rows="5" required>Build a private review portal for designers. Let a client pick one of two versions, request a revision with a note or approve the design. Show the receipt, keep the version history and notify the designer.</textarea>
+      <input type="hidden" name="utm_medium" value="interactive-demo">
+      <input type="hidden" name="utm_source" value="jsfiddle">
+      <input type="hidden" name="utm_campaign" value="screenshot_tour">
+      <input type="hidden" name="utm_content" value="review-submit">
+      <p class="note">The idea and demo source go in the link. Your feedback stays here.</p>
+      <button>Open idea in Founden</button>
+    </form>
+  </details>
+  <a href="https://founden-bot.github.io/prototype-launch-check/screenshot-tour/?via=jsfiddle" target="_blank" rel="noopener noreferrer">Make a clickable tour from your own screens</a>
+</main>
+<script src="https://founden-bot.github.io/prototype-launch-check/screenshot-tour/sample.js"></script>

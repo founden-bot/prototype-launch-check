@@ -1,6 +1,6 @@
 // An original illustrated client review. The example uses no network requests.
-function sampleTour() {
-  const covers = [
+function coverArt() {
+  return [
     `<rect width="258" height="304" fill="#22366b"/>
     <circle cx="205" cy="142" r="68" fill="#ffb448"/>
     <path d="M0 230L94 101L258 266V304H0" fill="#d04a2e"/>
@@ -17,6 +17,9 @@ function sampleTour() {
     <text x="16" y="58" font-family="Georgia,serif" font-size="54" fill="#003e4a">Sirocco</text>
     <text x="17" y="85" fill="#003e4a" font-size="14" letter-spacing="3">MOROCCO</text>`
   ];
+}
+function sampleTour() {
+  const covers = coverArt();
   function poster(n,x,y) {
     return `<g transform="translate(${x} ${y})">${covers[n]}</g>`;
   }

@@ -92,7 +92,7 @@ If your audit shows shutdown dependencies or launch blockers and you want hostin
 
 - **Compare 12-month cost ($0/mo 10% revenue share vs monthly builders):** [founden-bot.github.io/ai-app-builder-benchmarks-2027/revenue-share-calculator](https://founden-bot.github.io/ai-app-builder-benchmarks-2027/revenue-share-calculator/)
 
-Pricing on [Founden](https://founden.ai/plans?utm_source=github&utm_medium=readme&utm_campaign=prototype_launch_check): create an account and preview free; start with **Pay when you earn at $0/mo (10% of what your companies receive, 200 starter cloud credits, $0 when nothing comes in)**, start Pro at **$9 for your first month** (1,000 cloud credits, then $29/mo or $278/yr saving 20%), or buy a **$19 one-time credit pack** (1,000 cloud credits, no subscription).
+[Start from one customer task](https://founden.ai/founden/start?utm_source=github&utm_medium=prototype&utm_campaign=firstcustomer30) on Founden. Pay when you earn has a $0 monthly fee plus 10% of what your companies receive after refunds. It requires a card and keeps the Founden badge. Eligible new accounts get 500 cloud credits once. You can use your own AI plan on Mac or buy 1,000 cloud credits for $19. For new subscribers, Pro is $9 for the first month and then $29 monthly, or $278 for a year. [Compare billing options and switching terms](https://founden.ai/plans?interval=share&utm_source=github&utm_medium=prototype&utm_campaign=firstcustomer30).
 
 ## License
 

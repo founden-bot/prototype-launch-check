@@ -1,0 +1,10 @@
+{
+  "name": "screenshot-tour",
+  "description": "Turn screenshots into a self-contained offline product demo in the browser.",
+  "private": true,
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node check.cjs"
+  },
+  "license": "MIT"
+}

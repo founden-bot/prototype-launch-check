@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Add a click target to each screenshot and export a keyboard-friendly product demo as one offline HTML file. No account, upload or dependencies.">
+<meta property="og:title" content="Screenshot Tour · Make a clickable demo">
+<meta property="og:description" content="Try a three-screen cover review, then replace it with your own screenshots. Export one offline HTML file.">
+<meta property="og:image" content="https://founden-bot.github.io/prototype-launch-check/screenshot-tour/preview.jpg">
+<meta property="og:image:alt" content="Select a green magazine cover in the example walkthrough.">
+<title>Screenshot Tour | Make a clickable product demo</title>
+<link rel="icon" href="data:,">
+<style id="player-style">
+*{box-sizing:border-box}
+:root{color-scheme:light;--text:#1b2340;--muted:#505b73;--line:#d6e2f5;--pale:#ecf3fb;--blue:#004be6;--navy:#001052}
+body{margin:0;background:#fff;color:var(--text);font:16px/1.5 "Avenir Next","Helvetica Neue",Arial,sans-serif}
+html body [hidden][hidden]{display:none}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.15;letter-spacing:-.03em}
+h1{font-size:clamp(1.95rem,5vw,3rem);font-weight:650}
+h2{font-size:1.4rem}
+button,input,textarea,.file{font:inherit;color:inherit}
+button,.file{background:white;border:1px solid var(--line);border-radius:11px;font-weight:600;cursor:pointer;padding:10px 17px;min-height:44px;line-height:1.35}
+button:disabled{opacity:.55;cursor:default}
+button:not(:disabled):hover,.file:hover{background:#f4f7fc;border-color:#98b3df}
+.primary,.primary:not(:disabled):hover,.file.main{background:var(--blue);color:white;border-color:transparent}
+.primary:not(:disabled):hover,.file.main:hover{background:#003abb}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,.file:focus-within{outline:3px solid #629aff;outline-offset:3px}
+main{width:min(860px,92%);margin:0 auto;padding:24px 0 64px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.subtle{color:var(--muted)}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.player{display:grid;gap:16px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.frame{background:var(--pale);border:1px solid var(--line);border-radius:20px;display:flex;align-items:center;justify-content:center;position:relative;padding:clamp(12px,3vw,30px)}
+.screen{position:relative;width:fit-content;max-width:100%;border-radius:10px;box-shadow:0 6px 21px #00105214;background:white}
+.screen img{display:block;width:auto;height:auto;max-width:100%;max-height:56vh;object-fit:contain;border-radius:inherit}
+.screen img.sample{width:100%;max-height:none}
+.target,.target:not(:disabled):hover{position:absolute;background:transparent;box-shadow:none;border:0;border-radius:50%;width:44px;height:44px;padding:0;transform:translate(-50%,-50%);display:grid;place-items:center}
+.target::before{content:"";width:16px;height:16px;border:3px solid white;border-radius:50%;background:#004be6;box-shadow:0 0 0 2px #004be6,0 0 0 8px #004be632,0 2px 6px #00105277}
+.target:hover::before,.target:focus-visible::before{box-shadow:0 0 0 2px #004be6,0 0 0 11px #004be644}
+.edit .screen:focus-visible,.target:focus-visible{outline:3px solid var(--navy);outline-offset:-2px}
+.progress{display:flex;gap:min(5px,var(--gap,5px))}
+.progress span{flex:1;background:var(--line);height:5px;border-radius:8px}
+.progress .passed{background:var(--blue)}
+.caption{font-size:1.18rem;font-weight:600;white-space:pre-line}
+.meta{display:grid;gap:3px;flex:1 1 270px;min-width:0}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+small{font-size:.92rem;color:var(--muted)}
+@media(max-width:500px){
+ main{padding-top:18px;gap:20px}
+ .controls{width:100%}.controls>*{flex:1 1 auto}
+ .frame{padding:13px;border-radius:14px}
+ .caption{font-size:1.05rem}
+}
+</style>
+<style>
+.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+input,textarea,.field{min-width:0}
+header img{width:99px;display:block}
+header{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.head{font-weight:600}
+.panel{padding:clamp(14px,3vw,23px);border:1px solid var(--line);border-radius:18px;background:#fff}
+.file{position:relative;text-align:center;display:inline-flex;align-items:center;justify-content:center}
+.file input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.field{display:grid;gap:5px;font-weight:600}
+input[type=text],textarea{appearance:none;display:block;width:100%;font-weight:400;line-height:1.4;border-radius:10px;border:1px solid #aebed9;background:#fff;padding:11px 12px}
+textarea{resize:vertical;min-height:130px}
+.edit .screen{cursor:crosshair;touch-action:manipulation}
+.edit .target{pointer-events:none}
+.selection{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.selection button{padding:6px;min-width:44px;font-variant-numeric:tabular-nums}
+.selection [aria-current]{background:var(--navy);color:white;border-color:var(--navy)}
+.selection [aria-current]:hover{background:#001052}
+summary{cursor:pointer;font-size:1.2rem;font-weight:600}
+details[open] summary{margin-bottom:14px}
+.drop{outline:3px dashed var(--blue);outline-offset:3px}
+.status:empty{display:none}
+@media(max-width:500px){.actions>*{flex:auto}.panel .row{gap:9px}header{font-size:.94rem}}
+</style>
+</head>
+<body>
+<main>
+<header class="row between"><img src="wordmark.png" alt="Founden"><span class="head">Screenshot Tour</span></header>
+<section class="stack">
+<h1>Turn screenshots into a clickable demo</h1>
+<p class="subtle">Try the blue targets below or add your own screens. Download a tour that works offline as one HTML file.</p>
+<div class="row actions">
+<label class="file main" id="pick"><span>Add screenshots</span><input type="file" id="files" accept="image/png,image/jpeg,image/webp" multiple></label>
+<button id="edit" aria-controls="editing">Edit example</button>
+<button id="save">Download HTML</button>
+</div>
+<small id="privacy">Drop or paste PNG, JPG or WebP images. They stay in this tab. Remove private details before sharing an export.</small>
+<div class="status" id="notice" role="status"></div>
+</section>
+<section class="stack" id="editing" hidden>
+<label class="field">Tour title<input type="text" id="name" autocomplete="off"></label>
+<div class="row between">
+<div id="steps" class="selection" role="group" aria-label="Select screen"></div>
+<div class="row">
+<button id="left">Move earlier</button><button id="right">Move later</button><button id="remove">Remove</button>
+</div>
+</div>
+<label class="field"><span id="label">Instruction</span><input type="text" id="caption" autocomplete="off"></label>
+<p class="subtle">Tap the image to place the target. You can also focus the image and use the arrow keys. Hold Shift for larger steps.</p>
+</section>
+<h2 id="tour-heading"></h2><div id="deck"></div>
+<div id="recovery" class="row" hidden><button id="undo">Undo last action</button></div>
+<details id="handoff" class="panel">
+<summary>Build the app behind your tour</summary>
+<form class="stack" action="https://founden.ai/founden/start" target="_blank" method="get" rel="noopener noreferrer" id="idea">
+<p>Describe the task your customer wants to finish. Founden opens the idea at sign-in in a new tab.</p>
+<label class="field">Your project idea<textarea id="brief" name="vibe" placeholder="What should someone be able to do?" rows="5" required></textarea></label>
+<input type="hidden" name="utm_source" value="github-pages"><input type="hidden" name="utm_medium" value="interactive-demo">
+<input type="hidden" name="utm_campaign" value="screenshot_tour"><input type="hidden" name="utm_content" value="example">
+<small>Only this text and the demo source go into the link. Leave out confidential information. Screenshots stay here.</small>
+<div class="row actions"><button type="button" id="fill">Use tour steps</button><button type="submit" class="primary">Open idea in Founden</button></div>
+</form>
+</details>
+<div class="row between"><small>Export before closing this tab. Reloading clears your work.</small><button id="restore" hidden>Restore example</button></div>
+<noscript>Enable JavaScript to play or edit the tour.</noscript>
+</main>
+<script src="player.js"></script>
+<script src="sample.js"></script>
+<script src="editor.js"></script>
+</body>
+</html>

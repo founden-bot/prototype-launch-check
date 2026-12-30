@@ -4,6 +4,8 @@ Zero-dependency CLI and GitHub Action that audits exports and prototypes from **
 
 **Interactive web checklist:** [founden-bot.github.io/prototype-launch-check](https://founden-bot.github.io/prototype-launch-check/)
 
+[**Turn screenshots into a clickable demo**](https://founden-bot.github.io/prototype-launch-check/screenshot-tour/?via=github) · Try a cover approval workflow or make an offline HTML tour of your prototype.
+
 > **Urgent shutdown check (v1.1.0):** Rocket.new closes on **December 31, 2026** and Anything (Create.xyz / `.created.app`) turns off hosting on **January 4, 2027**. Run this CLI on your exported folder to catch leftover `img.rocket.new`, `rocket-web.js`, `cdn.created.app`, `createusercontent.com`, and `*.created.app` dependencies before they break. See [docs/rocket-anything-migration-checklist.md](docs/rocket-anything-migration-checklist.md).
 
 ## Run in 1 command (no install required)

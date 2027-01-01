@@ -295,7 +295,7 @@ const sources = new Map([
   ['itch',['itchio','tool']],['itch-file',['itchio','download']],
   ['github',['github','readme']],['bluesky',['bluesky','social']],
   ['commune',['commune','community']],['payhip',['payhip','download']],
-  ['qa',['qa','test']]
+  ['founden',['founden','example']],['qa',['qa','test']]
 ]);
 const channel = document.body.dataset.via || new URLSearchParams(location.search).get('via');
 const [source, medium] = sources.get(channel) || (location.protocol==='file:' ?

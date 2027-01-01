@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Edition Check · Test a digital download | Founden</title>
+<meta name="description" content="Try a buyer’s checkout and reopen an older receipt. Compare the downloaded ZIP, PDF or template with your own editions byte for byte, on your device.">
+<meta property="og:title" content="Which file did the buyer get?">
+<meta property="og:description" content="Two real palette ZIPs. A simulated checkout. A local file checker for your own downloads.">
+<meta property="og:image" content="https://founden-bot.github.io/prototype-launch-check/edition-check/preview.jpg">
+<meta property="og:image:alt" content="Edition Check showing the Harbor Lights sample color palette and a test checkout">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="width">
+  <img src="founden.png" width="116" height="24" alt="Founden">
+  <a href="Edition-Check.html" download>Save offline copy</a>
+</header>
+<main class="width stack">
+  <div class="stack intro">
+    <h1>Which file did the buyer get?</h1>
+    <p>Try a test purchase, then open an older receipt. Check both downloads against the originals.</p>
+    <nav aria-label="Edition Check">
+      <a href="#files">Check my files</a>
+      <a href="#project">Sell from my site</a>
+    </nav>
+  </div>
+  <noscript>Turn on JavaScript to run the test in this browser.</noscript>
+  <section class="panel stage" id="stage" aria-label="Buyer preview">
+    <canvas id="sky" width="240" height="52" aria-label="Lighthouse at dusk in the sample palette" role="img"></canvas>
+    <div class="inset stack">
+      <div class="row"><span class="over">Buyer preview</span><button class="link" id="reset">Reset test</button></div>
+      <div id="view" class="stack"></div>
+      <p class="note">Simulated orders and emails. No charge. Downloads are real.</p>
+    </div>
+  </section>
+  <section class="panel stack inset" id="files">
+    <h2 tabindex="-1">Check a download</h2>
+    <p>Compare a file from a buyer’s receipt with the original editions. Even if both are called <strong>pack.zip</strong>, a single changed byte counts.</p>
+    <details id="choose">
+      <summary>Use my own editions</summary>
+      <div class="stack inner">
+        <p>Choose two source files. They stay on your device and replace the sample files for this test only.</p>
+        <label>Earlier edition<input id="one" type="file"></label>
+        <label>New edition<input id="two" type="file"></label>
+        <div class="row"><button id="apply">Use these files</button><button id="examples" class="weak">Restore samples</button></div>
+        <p id="fileStatus" role="status"></p>
+      </div>
+    </details>
+    <p class="note" id="sources"></p>
+    <label>File the buyer received<input type="file" id="received"></label>
+    <div role="status" id="comparison" class="result" hidden></div>
+    <p class="note">Files are compared locally, without opening their contents as programs. Repacking or stamping a file can also change the bytes.</p>
+  </section>
+  <section class="panel stack inset" id="project">
+    <h2 tabindex="-1">Sell the next edition on your site</h2>
+    <p>Set the rule for earlier buyers. Try their receipt above to see exactly what that choice gives them.</p>
+    <label>What can an earlier buyer download?
+      <select id="rule">
+        <option value="original">Only the edition they bought</option>
+        <option value="both">Both editions, no extra charge</option>
+      </select>
+    </label>
+    <button id="review" class="weak">Try earlier receipt #101</button>
+    <label>Product name for the project<input id="name" placeholder="e.g. Forest tiles" autocomplete="off"></label>
+    <label>New edition price and currency<input id="price" placeholder="e.g. €12" autocomplete="off"></label>
+    <p class="note">The price here is for your project. The buyer preview uses sample prices.</p>
+    <label>Review your project idea<textarea id="idea" rows="8" spellcheck="true"></textarea></label>
+    <div class="row"><button class="weak" id="refresh" hidden>Replace my text with updated details</button><button id="save" class="weak">Save idea as text</button></div>
+    <p class="note" id="advice">Only this idea and a campaign tag go to Founden in the link. Leave out private details. Your files stay here.</p>
+    <a class="button" id="start" target="_blank" rel="noopener noreferrer" aria-describedby="advice">Start my project in Founden</a>
+    <p class="note">Sign in or create an account. A funded account may start building right away. Already working on a project? Save this text for a new one.</p>
+  </section>
+  <details class="panel inset">
+    <summary>What to test on your real site</summary>
+    <ol class="stack">
+      <li>Use your payment provider’s test mode. Leave a checkout unfinished. Opening its return page should deliver nothing.</li>
+      <li>Complete a test order. Confirm that the edition and price on the receipt match the listing. Download the file and check it above.</li>
+      <li>Publish the new file separately. Open an earlier buyer’s receipt in a fresh browser. Check the original file and any update you promised.</li>
+      <li>Refund the test order. Try the old link again. A refund can stop further downloads. A saved copy stays with the buyer.</li>
+    </ol>
+    <p>This browser example models those choices. Only a test of your own checkout, email and private file storage can prove they work together.</p>
+  </details>
+</main>
+<footer class="width">Edition Check by Founden. Built with AI assistance. You can use the sample colors in personal and commercial work without credit.</footer>
+<script src="samples.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
